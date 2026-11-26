@@ -1,6 +1,6 @@
 [project]
 name = "mstutils"
-version = "0.1.0"
+version = "0.1.1"
 description = "This package contains some useful functions for image processing and torch gpu releasing. To run in Google Colab"
 readme = "README.md"
 authors = [
