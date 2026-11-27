@@ -11,3 +11,9 @@ class cc(StrEnum):
     E = '\033[0m'
     BOLD = '\033[1m'
     UNDERLINE = '\033[4m'
+
+def setup_plt() -> None:
+    import matplotlib.pyplot as plt
+    plt.style.use('dark_background')
+    plt.rcParams['figure.facecolor'] = '#27292b'
+    plt.rcParams['axes.facecolor'] = '#27292b'
