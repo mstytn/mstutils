@@ -73,3 +73,25 @@ class ImageHelpers:
         """Loads a single image from disk."""
         with self._Image.open(path) as img:
             self.images.append(img.copy())
+
+
+class ImagePlotter():
+    def __init__(self, cols: int = 3):
+        self.cols = cols
+        self.rows = 1
+
+    def plot_images(self, images: list[Image.Image]):
+        if len(images) == 0:
+            return
+        self.cols = min(self.cols, len(images))
+        if len(images) % self.cols == 0:
+            self.rows = len(images) // self.cols
+        else:
+            self.rows = len(images) // self.cols + 1
+        fig, ax = plt.subplots(self.rows, self.cols, figsize=(15, 15))
+        for i, ax in enumerate(ax.flatten()):
+            ax.axis('off')
+            try:
+                ax.imshow(images[i])
+            except IndexError as _e:
+                break
